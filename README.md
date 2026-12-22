@@ -94,7 +94,10 @@ context) and tap the camera button.
   offerCamera({ renderer, camera, root, origin, registerFinder, view,
     mount: document.getElementById('top'), space: () => space });
 
-  renderer.setAnimationLoop(() => renderer.render(scene, camera));
+  renderer.setAnimationLoop(() => {
+    origin.update();                         // every frame: the finder looks, the keeper moves the root
+    renderer.render(scene, camera);
+  });
 </script>
 ```
 
@@ -119,6 +122,8 @@ const view = new SceneView(THREE, { root });  // the game engine draws the game 
 
 offerCamera({ renderer, camera, root, origin, registerFinder, view: element,
   mount, space: () => space });
+
+// in the page's frame loop, before drawing: origin.update(); then the game engine's frame and the render
 ```
 
 Where `space` comes from (a file, the engine's state, a fixed value) is the
