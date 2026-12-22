@@ -1,0 +1,12 @@
+{
+  "name": "ar-nodes",
+  "private": true,
+  "type": "module",
+  "description": "Tests of the browser parts of ar-nodes (the parts themselves need no install).",
+  "scripts": {
+    "test": "node --test tests/js/"
+  },
+  "devDependencies": {
+    "three": "0.187.0"
+  }
+}

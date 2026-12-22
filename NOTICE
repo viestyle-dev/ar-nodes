@@ -1,0 +1,6 @@
+ar-nodes
+Copyright 2026 VIE, Inc.
+
+This product includes MindAR 1.2.5 (https://github.com/hiukim/mind-ar-js),
+in ar_nodes/static/vendor/mind-ar-1.2.5/, licensed under the MIT License
+(see ar_nodes/static/vendor/mind-ar-1.2.5/LICENSE).

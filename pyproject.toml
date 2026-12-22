@@ -1,0 +1,38 @@
+[project]
+name = "ar-nodes"
+version = "0.1.0"
+description = "A nonoha-engine plugin with no nodes: browser parts that put a three.js root where a reference in the real world is (image tracking with MindAR, WebXR two points, motion sensor fusion, recordings and an on-screen gauge)."
+readme = "README.md"
+authors = [{name = "VIE Inc."}]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "ar_nodes/static/vendor/mind-ar-1.2.5/LICENSE"]
+keywords = ["nonoha", "ar", "three.js", "webxr", "image-tracking", "mindar"]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.urls]
+Homepage   = "https://github.com/viestyle-dev/ar-nodes"
+Repository = "https://github.com/viestyle-dev/ar-nodes"
+Issues     = "https://github.com/viestyle-dev/ar-nodes/issues"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "nonoha-core @ git+https://github.com/viestyle-dev/nonoha-core.git@v1.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["ar_nodes"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.nonoha-hub]
+engine-compatibility = [">=1.0.0", "<2.0.0"]
